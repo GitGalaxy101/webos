@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>unnamed webos</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="taskbar">
+      <div id="taskbar-content">
+        <button id="start">
+          <!-- <img
+            src="https://www.w3schools.com/images/w3schools_green.jpg"
+            alt="Start icon"
+            id="start-icon"
+          /> -->
+          start
+        </button>
+        <div id="time-container">
+          <span id="time">loading...</span>
+        </div>
+      </div>
+    </div>
+    <div id="start-menu">
+      <input type="text" id="search" placeholder="search... (placeholder)" />
+      <div class="start-grid">
+        <button
+          onclick='spawnWindow("Hello", ``, "50%", "50%", "30%", "30%");'
+          class="icon-button"
+        >
+          window test
+        </button>
+      </div>
+    </div>
+    <script src="/src/index.js"></script>
+    <script src="/src/windows.js"></script>
+  </body>
+</html>
