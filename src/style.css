@@ -5,17 +5,20 @@
   z-index: -1;
   object-fit: cover;
 }
+* {
+  font-family: 'JetBrains Mono', monospace;
+}
 body {
   margin: 0;
   padding: 0;
   height: 100%;
   overflow: hidden;
-  background-image: url("/flight-driving-shoe.jpg");
+  background-image: url("/clouds.jpg");
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
   background-size: cover;
-  font-family: 'JetBrains Mono', monospace;
+  user-select: none;
 }
 #taskbar {
   width: calc(100% - 20px);
@@ -56,41 +59,45 @@ body {
 }
 @keyframes open {
   0% {
-    bottom: -75%;
+    transform: scale(0.75);
+    opacity: 0%;
   }
   100% {
-    bottom: 60px;
+    transform: scale(1);
+    opacity: 100%;
   }
 }
 @keyframes close {
   0% {
-    bottom: 60px;
+    transform: scale(1);
+    opacity: 100%;
   }
   100% {
-    bottom: -75%;
+    transform: scale(0.75);
+    opacity: 0%;
   }
 }
 #start-menu {
   width: 75vh;
   position: fixed;
   background-color: rgba(25, 25, 25, 0.75);
-  bottom: -100%;
+  bottom: 65px;
   left: 10px;
   height: 75%;
   border-radius: 10px;
   z-index: 2147483646;
 }
-.start-opened {
+.opened {
   animation-name: open;
-  animation-duration: 0.3s;
+  animation-duration: 0.1s;
   animation-fill-mode: forwards;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: ease-out;
 }
-.start-closed {
+.closed {
   animation-name: close;
-  animation-duration: 0.3s;
+  animation-duration: 0.1s;
   animation-fill-mode: forwards;
-  animation-timing-function: ease-in-out;
+  animation-timing-function: ease-in;
 }
 #search {
   width: calc(100% - 65px);
@@ -102,7 +109,8 @@ body {
   border-radius: 5px;
   color: white;
   border-style: solid;
-  border-color: rgba(50, 50, 50, 0.5);
+  border-color: rgba(100, 100, 100, 0.5);
+  border-width: 1px;
   padding: 0 15px;
 }
 .start-grid {
@@ -122,9 +130,10 @@ body {
 .icon-button {
   color: white;
   background-color: rgba(0, 0, 0, 0.25);
-  border-color: rgba(25, 25, 25, 0.25);
   border-radius: 10px;
   border-style: solid;
+  border-color: rgba(100, 100, 100, 0.5);
+  border-width: 1px;
 }
 #time-container {
   background-color: rgba(50, 50, 50, 0.5);
@@ -148,10 +157,10 @@ body {
   position: absolute;
   width: 25%;
   height: 35%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(25, 25, 25, 0.5);
   border-color: rgba(75, 75, 75, 0.5);
   border-style: solid;
-  border-width: 2px;
+  border-width: 1px;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -163,7 +172,7 @@ body {
   top: 0;
   justify-content: space-between;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.25);
+  background-color: rgba(25, 25, 25, 0.5);
   border-radius: 10px;
   color: white;
   font-family: 'JetBrains Mono', monospace;
@@ -192,7 +201,9 @@ body {
   border-color: rgba(75, 75, 75, 0.5);
   width: 30px;
   height: 30px;
-  border-radius: 10px;
+  border-radius: 7px;
   color: white;
   border-style: solid;
+  font-size: 90%;
+  font-weight: bold;
 }

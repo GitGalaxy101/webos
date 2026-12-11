@@ -6,7 +6,13 @@ function setupPanes() {
     const corner = pane.querySelector(".corner");
     const close = pane.querySelector(".close");
     close.addEventListener("mousedown", () => {
-      pane.remove();
+      pane.classList.remove("opened");
+      pane.classList.add("closed");
+    });
+    addEventListener("animationend", function () {
+      if(pane.classList.contains(".closed")) {
+        pane.remove();
+      }
     });
     pane.addEventListener("mousedown", () => {
       ++z;
@@ -53,7 +59,6 @@ function setupPanes() {
   });
 }
 window.spawnWindow = function (title, content, posX, posY, sizeX, sizeY) {
-  console.log("spawne dawin dow");
   let p = document.createElement("div");
   p.classList.add("pane");
   p.style.position = "absolute";
@@ -73,5 +78,6 @@ window.spawnWindow = function (title, content, posX, posY, sizeX, sizeY) {
   <div class="corner"></div>
   `;
   document.body.appendChild(p);
+  p.classList.add("opened");
   setupPanes();
 };

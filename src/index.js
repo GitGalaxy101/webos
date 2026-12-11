@@ -2,14 +2,14 @@ const startbutton = document.getElementById("start");
 const startmenu = document.getElementById("start-menu");
 let opened = false;
 startbutton.addEventListener("click", function () {
-  startmenu.classList.remove("start-opened");
-  startmenu.classList.remove("start-closed");
+  startmenu.classList.remove("opened");
+  startmenu.classList.remove("closed");
   void startmenu.offsetWidth;
   if (opened) {
-    startmenu.classList.add("start-closed");
+    startmenu.classList.add("closed");
     opened = false;
   } else {
-    startmenu.classList.add("start-opened");
+    startmenu.classList.add("opened");
     opened = true;
   }
 });
